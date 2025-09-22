@@ -2,6 +2,13 @@ const chatContainer = document.getElementById('chatContainer');
 const messageInput = document.getElementById('messageInput');
 const sendButton = document.getElementById('sendButton');
 
+const messageNode = {
+    Message: 
+    Options: 
+    Condition:
+
+}
+
 function addMessage(content, isUser = false) {
     const messageDiv = document.createElement('div');
     messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
@@ -23,9 +30,8 @@ function sendMessage() {
     addMessage(message, true);
     messageInput.value = '';
 
-    setTimeout(() => {
-        addMessage("Thank you for your message. I'm processing your request...");
-    }, 500);
+    addMessage("Thank you for your message. I'm processing your request...");
+    
 }
 
 sendButton.addEventListener('click', sendMessage);
