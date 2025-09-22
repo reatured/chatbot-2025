@@ -1,0 +1,30 @@
+{
+    "start": {
+        "id": "start",
+        "message": "Can I get your order number?",
+        "condition": "validateInput",
+        "options": ["valid", "invalid", "noOrderNumber"],
+        "quickActions": ["I don't have an order number"]
+    },
+    "valid": {
+        "id": "valid",
+        "message": "Checking with your order now..",
+        "condition": "alwaysTrue",
+        "options": [],
+        "quickActions": []
+    },
+    "invalid": {
+        "id": "invalid",
+        "message": "Sorry, this is not a valid number, try again",
+        "condition": "validateInput",
+        "options": ["valid", "invalid", "noOrderNumber"],
+        "quickActions": []
+    },
+    "noOrderNumber": {
+        "id": "noOrderNumber",
+        "message": "No problem! Let me help you find your order using your email address instead.",
+        "condition": "alwaysTrue",
+        "options": [],
+        "quickActions": []
+    }
+}
