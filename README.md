@@ -16,30 +16,29 @@ A simple chatbot handling customers' question about a lost package. Build with H
 
 ## ✨ Features & Capabilities
 
-1. **Interactive Chat Interface** - Clean, responsive chat UI with user/bot message differentiation
+# 1. **Interactive Chat Interface**
+### Clean, responsive chat UI with user/bot message differentiation
    ![Chat Interface](./images/chat-interface.png)
 
----
 
-2. **Multi-step Order Lookup** - Track packages using order number or phone/email combination
+# 2. **Multi-step Order Lookup**
+### Track packages using order number or phone/email combination
+   ## By Phone Number and Email  
    ![Order Lookup](./images/order-lookup.png)
-   By Phone Number and Email
-
+   
+   ## By Order Number
    ![Order Lookup](./images/order-lookup2.png)
-   By Order Number
+   
 
----
 
-3. **Quick Action Buttons** - Contextual buttons for common responses and navigation
+# 3. **Quick Action Buttons**
+### Contextual buttons for common responses and navigation
    ![Quick Actions](./images/quick-actions.png)
 
-   Controlled by adding quick action in JSON data:
-   ![Quick Actions](./images/quick-actions2.png)
 
----
-
-4. **Smart Error Handling** - Handling edge cases
-   Message that handle wrong number format or no record order numbers, and after 3 wrong inputs, trigger the finding order by email and phone number message
+# 4. **Error Handling**
+### Handling edge cases
+## Message that handle wrong number format or no record order numbers, and after 3 wrong inputs, trigger the finding order by email and phone number message
    ![Error Handling](./images/error-handling.png)
 
    
