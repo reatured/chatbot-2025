@@ -15,7 +15,6 @@ A simple chatbot handling customers' question about a lost package. Build with H
 ## ✨ Features & Capabilities
 
 # 1. **Interactive Chat Interface**
-### Clean, responsive chat UI with user/bot message differentiation
    ![Chat Interface](./images/chat-interface.png)
 
 
@@ -30,12 +29,10 @@ A simple chatbot handling customers' question about a lost package. Build with H
 
 
 # 3. **Quick Action Buttons**
-### Contextual buttons for common responses and navigation
    ![Quick Actions](./images/quick-actions.png)
 
 
 # 4. **Error Handling**
-### Handling edge cases
 ## Message that handle wrong number format or no record order numbers, and after 3 wrong inputs, trigger the finding order by email and phone number message
    ![Error Handling](./images/error-handling.png)
 
