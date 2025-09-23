@@ -1,10 +1,8 @@
 # Lost Package Tracking Chatbot
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Site-blue?style=for-the-badge&logo=github)](https://reatured.github.io/chatbot-2025/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)]()
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)]()
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)]()
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=for-the-badge&logo=GitHub%20Pages&logoColor=white)]()
+[![Presentation](https://img.shields.io/badge/Presentation-Google%20Slides-orange?style=for-the-badge&logo=google)](https://docs.google.com/presentation/d/1u15XunmpVG-9PoXeL3VVomvYCsmazur4XXSpJ9_KeJI/edit?usp=sharing)
+
 
 
 ## Project Overview
