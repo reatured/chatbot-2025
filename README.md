@@ -18,9 +18,14 @@ Chatbot for customers to track a lost package.
 
 3. **Multi-step Order Lookup** - Track packages using order number or phone/email combination
    ![Order Lookup](./images/order-lookup.png)
+   By Phone Number and Email
+   ![Order Lookup](./images/order-lookup2.png)
+   By Order Number
 
 4. **Quick Action Buttons** - Contextual buttons for common responses and navigation
    ![Quick Actions](./images/quick-actions.png)
+   Controlled by adding quick action in JSON data:
+   ![Quick Actions](./images/quick-actions2.png)
 
 5. **Comprehensive Test Cases** - Visual test case list showing all available order data
    ![Test Cases](./images/test-cases.png)
