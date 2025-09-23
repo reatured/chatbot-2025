@@ -23,10 +23,14 @@ const sendButton = document.getElementById('sendButton');
 let conversationFlow = {};
 let nodes = {};
 let START_MESSAGE;
+let orderData = {};
 // Function mapping
 const conditionFunctions = {
     validateOrderNumber: validateOrderNumber,
     validateInput: validateInput,
+    validateTrackingInput: validateTrackingInput,
+    checkOrderStatus: checkOrderStatus,
+    selectResolution: selectResolution,
     alwaysTrue: () => 0
 };
 // Dynamic node creation
@@ -40,26 +44,9 @@ function createNodesFromConfig(config) {
     // Second pass: link options
     Object.keys(config).forEach(id => {
         const nodeConfig = config[id];
-        nodes[id].options = nodeConfig.options.map(optionId => nodes[optionId]);
+        nodes[id].options = nodeConfig.options.map((optionId) => nodes[optionId]);
     });
     return nodes;
-}
-// Load conversation flow and initialize
-function loadConversationFlow() {
-    return __awaiter(this, void 0, void 0, function* () {
-        try {
-            const response = yield fetch('conversation-flow.json');
-            conversationFlow = yield response.json();
-            nodes = createNodesFromConfig(conversationFlow);
-            START_MESSAGE = nodes["start"];
-            currentNode = START_MESSAGE;
-            startingChat();
-            messageInput.focus();
-        }
-        catch (error) {
-            console.error('Error loading conversation flow:', error);
-        }
-    });
 }
 var currentNode;
 function startingChat() {
@@ -74,6 +61,12 @@ function sendMessage() {
     const message = messageInput.value.trim();
     if (message === '')
         return;
+    // Remove any existing quick action buttons
+    const existingButtons = chatContainer.querySelectorAll('.quick-actions');
+    existingButtons.forEach(buttonContainer => {
+        var _a;
+        (_a = buttonContainer.parentElement) === null || _a === void 0 ? void 0 : _a.remove();
+    });
     runNode(message);
     addMessage(message, true);
     messageInput.value = '';
@@ -100,12 +93,12 @@ function addMessage(content, isUser = false) {
         currentNode.quickActions.forEach(action => {
             const button = document.createElement('button');
             button.textContent = action;
-            button.style.cssText = 'padding: 10px 16px; background: #007bff; color: white; border: none; border-radius: 20px; cursor: pointer; font-size: 14px; transition: background-color 0.2s; width: 100%; text-align: left;';
+            button.style.cssText = 'padding: 10px 16px; background: #6c757d; color: white; border: none; border-radius: 20px; cursor: pointer; font-size: 14px; transition: background-color 0.2s; width: 100%; text-align: left;';
             button.addEventListener('mouseenter', () => {
-                button.style.backgroundColor = '#0056b3';
+                button.style.backgroundColor = '#007bff';
             });
             button.addEventListener('mouseleave', () => {
-                button.style.backgroundColor = '#007bff';
+                button.style.backgroundColor = '#6c757d';
             });
             button.addEventListener('click', () => {
                 // Remove the quick action buttons
@@ -151,3 +144,107 @@ function validateInput(input) {
         return 1; // invalid order number
     }
 }
+function validateTrackingInput(input) {
+    const trimmed = input.trim();
+    if (trimmed === "I don't have my order number" || trimmed === "I tried for 3+ times") {
+        return 2; // no tracking number
+    }
+    else if (trimmed.length === 10) {
+        return 0; // valid tracking number
+    }
+    else {
+        return 1; // invalid tracking number
+    }
+}
+function checkOrderStatus(input) {
+    // Check if input is a valid tracking number and get its status
+    if (!orderData.orders) {
+        return 0; // default to not shipped
+    }
+    const order = orderData.orders.find((order) => order.orderNumber === input.trim());
+    if (order) {
+        switch (order.status) {
+            case "not shipped":
+                return 0;
+            case "shipped":
+                return 1;
+            case "delivered":
+                return 2;
+            default:
+                return 0;
+        }
+    }
+    // If order not found, simulate random status for demo
+    const random = Math.random();
+    if (random < 0.33) {
+        return 0; // not shipped
+    }
+    else if (random < 0.66) {
+        return 1; // shipped
+    }
+    else {
+        return 2; // delivered
+    }
+}
+function selectResolution(input) {
+    const trimmed = input.trim();
+    if (trimmed === "Get refund") {
+        return 0; // get refund
+    }
+    else if (trimmed === "Get a second shipment (you can keep this first one if you find it later)") {
+        return 1; // get reshipment
+    }
+    else {
+        return 0; // default to refund
+    }
+}
+function findOrderWithPhoneAndEmail(phone, email) {
+    if (!orderData.orders) {
+        return null;
+    }
+    const order = orderData.orders.find((order) => order.customerPhone === phone && order.customerEmail === email);
+    if (order) {
+        return {
+            found: true,
+            orderNumber: order.orderNumber,
+            status: order.status,
+            items: order.items,
+            deliveryAddress: order.deliveryAddress,
+            deliveryDate: order.deliveryDate,
+            estimatedDelivery: order.estimatedDelivery
+        };
+    }
+    return { found: false };
+}
+// Data loading functions
+function loadOrderData() {
+    return __awaiter(this, void 0, void 0, function* () {
+        try {
+            const response = yield fetch('order-data.json');
+            orderData = yield response.json();
+        }
+        catch (error) {
+            console.error('Error loading order data:', error);
+        }
+    });
+}
+function loadConversationFlow() {
+    return __awaiter(this, void 0, void 0, function* () {
+        try {
+            const response = yield fetch('conversation-flow.json');
+            conversationFlow = yield response.json();
+            nodes = createNodesFromConfig(conversationFlow);
+            START_MESSAGE = nodes["start"];
+            currentNode = START_MESSAGE;
+            // Also load order data
+            yield loadOrderData();
+            startingChat();
+            messageInput.focus();
+        }
+        catch (error) {
+            console.error('Error loading conversation flow:', error);
+        }
+    });
+}
+// Initialize when page loads
+loadConversationFlow();

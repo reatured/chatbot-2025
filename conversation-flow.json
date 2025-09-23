@@ -1,28 +1,71 @@
 {
     "start": {
         "id": "start",
-        "message": "Can I get your order number?",
-        "condition": "validateInput",
-        "options": ["valid", "invalid", "noOrderNumber"],
-        "quickActions": ["I don't have an order number"]
+        "message": "Hello! I'm here to help you track your missing package. Can I get your order number?",
+        "condition": "validateTrackingInput",
+        "options": ["validTracking", "invalidTracking", "noTrackingNumber"],
+        "quickActions": ["I don't have my order number"]
     },
-    "valid": {
-        "id": "valid",
-        "message": "Checking with your order now..",
+    "validTracking": {
+        "id": "validTracking",
+        "message": "Great! Let me look up your order information from our database and update information in real time.",
+        "condition": "checkOrderStatus",
+        "options": ["orderNotShipped", "orderShipped", "orderDelivered"],
+        "quickActions": []
+    },
+    "invalidTracking": {
+        "id": "invalidTracking",
+        "message": "Sorry, we couldn't find your order. Could you double check your order number?",
+        "condition": "validateTrackingInput",
+        "options": ["validTracking", "invalidTracking", "noTrackingNumber"],
+        "quickActions": ["I tried for 3+ times"]
+    },
+    "noTrackingNumber": {
+        "id": "noTrackingNumber",
+        "message": "We can find your order with phone number and email. What's your phone number?",
+        "condition": "alwaysTrue",
+        "options": ["requestEmail"],
+        "quickActions": []
+    },
+    "requestEmail": {
+        "id": "requestEmail",
+        "message": "What's your email?",
         "condition": "alwaysTrue",
         "options": [],
         "quickActions": []
     },
-    "invalid": {
-        "id": "invalid",
-        "message": "Sorry, this is not a valid number, try again",
-        "condition": "validateInput",
-        "options": ["valid", "invalid", "noOrderNumber"],
+
+    "orderNotShipped": {
+        "id": "orderNotShipped",
+        "message": "Sorry about the delay, we are still processing your order and it hasn't shipped yet.",
+        "condition": "alwaysTrue",
+        "options": [],
         "quickActions": []
     },
-    "noOrderNumber": {
-        "id": "noOrderNumber",
-        "message": "No problem! Let me help you find your order using your email address instead.",
+    "orderShipped": {
+        "id": "orderShipped",
+        "message": "Good news! Your order has shipped and is on its way to you.",
+        "condition": "alwaysTrue",
+        "options": [],
+        "quickActions": []
+    },
+    "orderDelivered": {
+        "id": "orderDelivered",
+        "message": "Yes, we see that the order is delivered to your apartment this morning against if it's delivered you can't find them, you probably need to check around.",
+        "condition": "selectResolution",
+        "options": ["getRefund", "getReshipment"],
+        "quickActions": ["Get refund", "Get a second shipment (you can keep this first one if you find it later)"]
+    },
+    "getRefund": {
+        "id": "getRefund",
+        "message": "Sure, thank you for shopping with us, we will refund the missing package.",
+        "condition": "alwaysTrue",
+        "options": [],
+        "quickActions": []
+    },
+    "getReshipment": {
+        "id": "getReshipment",
+        "message": "Sure, thank you for shopping with us. We will ship again.",
         "condition": "alwaysTrue",
         "options": [],
         "quickActions": []
