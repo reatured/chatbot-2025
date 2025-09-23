@@ -368,9 +368,56 @@ async function loadConversationFlow() {
 
         startingChat();
         messageInput.focus();
+        createTestCaseList();
     } catch (error) {
         console.error('Error loading conversation flow:', error);
     }
+}
+
+function createTestCaseList() {
+    const testCaseContainer = document.querySelector('.test-case-list') as HTMLElement;
+
+    if (!orderData.orders) {
+        console.log('Order data not loaded yet');
+        return;
+    }
+
+    testCaseContainer.innerHTML = `
+        <h2>Test Cases - Order Information</h2>
+        <div class="test-cases-grid"></div>
+    `;
+
+    const grid = testCaseContainer.querySelector('.test-cases-grid') as HTMLElement;
+
+    orderData.orders.forEach((order: any) => {
+        const testCaseItem = document.createElement('div');
+        testCaseItem.className = 'test-case-item';
+
+        const statusClass = order.status.replace(' ', '-');
+
+        testCaseItem.innerHTML = `
+            <div class="test-case-info">
+                <div class="test-case-field">
+                    <div class="label">Order Number</div>
+                    <div class="value">${order.orderNumber}</div>
+                </div>
+                <div class="test-case-field">
+                    <div class="label">Phone</div>
+                    <div class="value">${order.customerPhone}</div>
+                </div>
+                <div class="test-case-field">
+                    <div class="label">Email</div>
+                    <div class="value">${order.customerEmail}</div>
+                </div>
+                <div class="test-case-field status-${statusClass}">
+                    <div class="label">Status</div>
+                    <div class="value">${order.status}</div>
+                </div>
+            </div>
+        `;
+
+        grid.appendChild(testCaseItem);
+    });
 }
 
 // Initialize when page loads
