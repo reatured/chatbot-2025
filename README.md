@@ -1,7 +1,6 @@
 # PackagePal - Lost Package Tracking Chatbot
 
-### Live Demo
-Visit the deployed version: **https://reatured.github.io/chatbot-2025/**
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Site-blue?style=for-the-badge&logo=github)](https://reatured.github.io/chatbot-2025/)
 
 
 ## Project Overview
@@ -38,61 +37,46 @@ Message that handle wrong number format or no record order numbers, and after 3 
    ![State Management](./images/state-management.png)
 
 8. **Status-based Routing** - Different conversation paths based on package delivery status
+
+   ![Status Routing](./images/status-routing.png)
+
    **Flow Diagram:**
    <iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" width="800" height="450" src="https://embed.figma.com/board/VSq4BTC3rPDc4e0ERmaj2g/Untitled?node-id=0-1&embed-host=share" allowfullscreen></iframe>
 
-### Core Functionality
-
-
-### Error Handling Examples
-No Tracking Number: Transfer and record for further investigation with email updates leter
-Invalid order number: Check for wrong format
-Handle No Record: If there is no corresponding order record for the data
 
 ## Conversation Flow
 
 ```
-📦 Package Tracking Initiation
+📦 Package Tracking Initiation, asking for tracking number, or phone + email, then search order records
 │
 ├─ 🔢 Tracking Number Available
 │  ├─ ✅ Valid Format → Database Lookup
 │  │  ├─ 📍 In Transit (On Time) → Delivery Update
-│  │  ├─ ⏰ In Transit (Delayed) → New ETA + Carrier Contact
-│  │  ├─ ❌ Lost in Transit → File Claim + Replacement Options
-│  │  └─ 📦 Delivered → Missing Package Investigation
-│  └─ ❌ Invalid Format → Correction Help + Alternative Methods
+│  │  ├─ ⏰ Not Shipped Yet: Say sorry about hte delay 
+│  │  └─ 📦 Delivered : May be lost, offer 2 options: get refund or get 2nd shipment
+│  └─ ❌ Invalid Format → Ask for input again
 │
 └─ 📧 No Tracking Number
    └─ Alternative Lookup → Name/Email/Order Date → Manual Search
 ```
 
-### Package Status Categories
-- **In Transit (On Time)**: Normal delivery progress
-- **In Transit (Delayed)**: Late but still moving
-- **Stuck in Transit**: No movement for 2-3 days
-- **Lost in Transit**: No scans for 5+ days
-- **Delivered but Missing**: Investigating porch pirates/wrong address
-
 ## Technical Implementation
+HTML + CSS + TypeScript
 
 ### Architecture
 ```
 📁 Project Structure
-├── index.html              # Main chat interface
+├── index.html                    # Main chat interface
+├── styles.css                    # Complete UI styling
 ├── src/
-│   ├── css/
-│   │   ├── styles.css      # Main styling
-│   │   └── chat.css        # Chat-specific UI
-│   ├── js/
-│   │   ├── app.js          # Main application controller
-│   │   ├── chatbot.js      # Conversation engine
-│   │   ├── tracking.js     # Package tracking simulation
-│   │   └── utils.js        # Helper functions
-│   └── data/
-│       ├── conversation-flow.json  # Conversation tree
-│       ├── responses.json          # Bot response templates
-│       └── mock-packages.json      # Sample tracking data
-└── assets/                 # Images and icons
+│   └── script.ts                 # TypeScript source code
+├── dist/
+│   └── script.js                 # Compiled JavaScript
+├── conversation-flow.json        # External conversation tree configuration
+├── order-data.json              # Mock order database (20 test orders)
+├── images/                      # Screenshots and documentation images
+├── tsconfig.json                # TypeScript configuration
+└── README.md                    # Project documentation
 ```
 
 
@@ -103,9 +87,4 @@ Handle No Record: If there is no corresponding order record for the data
 - **Voice Interface**: Speech recognition and text-to-speech capabilities
 - **Admin Dashboard**: Analytics on common issues and conversation patterns
 - **Integration Hooks**: Webhook support for CRM and ticketing systems
-
-## Deployment
-
-
-## Screenshots
 
