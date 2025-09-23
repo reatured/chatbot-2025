@@ -58,21 +58,43 @@ var currentNode;
 function startingChat() {
     console.log('Starting chat - Current node:', currentNode.id);
     addMessage(currentNode.message);
+    // Show initial quick actions
+    if (currentNode.quickActions.length > 0) {
+        updateQuickActions();
+    }
 }
 function runNode(message) {
     currentNode = currentNode.options[currentNode.condition(message)];
     console.log('Current node:', currentNode.id);
 }
+function updateQuickActions() {
+    const quickActionsContainer = document.getElementById('quickActionsContainer');
+    // Clear existing buttons
+    quickActionsContainer.innerHTML = '';
+    currentNode.quickActions.forEach(action => {
+        const button = document.createElement('button');
+        button.textContent = action;
+        button.addEventListener('click', () => {
+            // Clear the quick actions
+            quickActionsContainer.innerHTML = '';
+            // Simulate user clicking the quick action
+            console.log('Quick action clicked:', action);
+            addMessage(action, true);
+            runNode(action);
+            setTimeout(() => {
+                addMessage(currentNode.message);
+            }, 500);
+        });
+        quickActionsContainer.appendChild(button);
+    });
+}
 function sendMessage() {
     const message = messageInput.value.trim();
     if (message === '')
         return;
-    // Remove any existing quick action buttons
-    const existingButtons = chatContainer.querySelectorAll('.quick-actions');
-    existingButtons.forEach(buttonContainer => {
-        var _a;
-        (_a = buttonContainer.parentElement) === null || _a === void 0 ? void 0 : _a.remove();
-    });
+    // Clear quick actions
+    const quickActionsContainer = document.getElementById('quickActionsContainer');
+    quickActionsContainer.innerHTML = '';
     runNode(message);
     addMessage(message, true);
     messageInput.value = '';
@@ -90,37 +112,7 @@ function addMessage(content, isUser = false) {
     chatContainer.appendChild(messageDiv);
     // Add quick action buttons if this is a bot message and has quick actions
     if (!isUser && currentNode.quickActions.length > 0) {
-        const buttonsContainer = document.createElement('div');
-        buttonsContainer.className = 'message user';
-        buttonsContainer.style.cssText = 'justify-content: flex-end; margin-top: 10px;';
-        const buttonsDiv = document.createElement('div');
-        buttonsDiv.className = 'quick-actions';
-        buttonsDiv.style.cssText = 'display: flex; flex-direction: column; gap: 8px; max-width: 70%;';
-        currentNode.quickActions.forEach(action => {
-            const button = document.createElement('button');
-            button.textContent = action;
-            button.style.cssText = 'padding: 10px 16px; background: #6c757d; color: white; border: none; border-radius: 20px; cursor: pointer; font-size: 14px; transition: background-color 0.2s; width: 100%; text-align: left;';
-            button.addEventListener('mouseenter', () => {
-                button.style.backgroundColor = '#007bff';
-            });
-            button.addEventListener('mouseleave', () => {
-                button.style.backgroundColor = '#6c757d';
-            });
-            button.addEventListener('click', () => {
-                // Remove the quick action buttons
-                buttonsContainer.remove();
-                // Simulate user clicking the quick action
-                console.log('Quick action clicked:', action);
-                addMessage(action, true);
-                runNode(action);
-                setTimeout(() => {
-                    addMessage(currentNode.message);
-                }, 500);
-            });
-            buttonsDiv.appendChild(button);
-        });
-        buttonsContainer.appendChild(buttonsDiv);
-        chatContainer.appendChild(buttonsContainer);
+        updateQuickActions();
     }
     chatContainer.scrollTop = chatContainer.scrollHeight;
 }
