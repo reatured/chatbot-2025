@@ -1,29 +1,38 @@
 # PackagePal - Lost Package Tracking Chatbot
 
-**🚀 [Live Demo](https://yourusername.github.io/chatbot-2025/)** | **📁 [GitHub Repository](https://github.com/yourusername/chatbot-2025)**
-
-*eGain Take-Home Assignment - Customer Service Chatbot Interaction Designer*
-
-## Quick Start
-
 ### Live Demo
-Visit the deployed version: **https://yourusername.github.io/chatbot-2025/**
+Visit the deployed version: **https://reatured.github.io/chatbot-2025/**
 
-### Local Setup
-1. Clone this repository
-2. Open `index.html` in your browser
-3. No build process required!
-
-### Demo Tracking Numbers
-Try these sample tracking numbers to see different scenarios:
-- `1Z999AA1234567890` - Package delivered
-- `1Z999BB9876543210` - Package in transit (delayed)
-- `1Z999CC1122334455` - Package lost
-- `Any Random Number` - Invalid tracking number (error handling demo)
 
 ## Project Overview
 
+Chatbot for customers to track a lost package.
+
 ## Features & Capabilities
+
+1. **Interactive Chat Interface** - Clean, responsive chat UI with user/bot message differentiation
+   ![Chat Interface](./images/chat-interface.png)
+
+2. **External JSON Configuration** - Conversation flow managed via external JSON for easy maintenance
+   ![JSON Configuration](./images/json-configuration.png)
+
+3. **Multi-step Order Lookup** - Track packages using order number or phone/email combination
+   ![Order Lookup](./images/order-lookup.png)
+
+4. **Quick Action Buttons** - Contextual buttons for common responses and navigation
+   ![Quick Actions](./images/quick-actions.png)
+
+5. **Comprehensive Test Cases** - Visual test case list showing all available order data
+   ![Test Cases](./images/test-cases.png)
+
+6. **Smart Error Handling** - Progressive fallback from order number to phone/email lookup
+   ![Error Handling](./images/error-handling.png)
+
+7. **State Management** - Proper variable reset between conversations for clean sessions
+   ![State Management](./images/state-management.png)
+
+8. **Status-based Routing** - Different conversation paths based on package delivery status
+   ![Status Routing](./images/status-routing.png)
 
 ### Core Functionality
 
