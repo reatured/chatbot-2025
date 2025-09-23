@@ -9,7 +9,8 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 class ChatNode {
-    constructor(message, condition, options = [], quickActions = []) {
+    constructor(id, message, condition, options = [], quickActions = []) {
+        this.id = id;
         this.message = message;
         this.options = options;
         this.quickActions = quickActions;
@@ -24,6 +25,8 @@ let conversationFlow = {};
 let nodes = {};
 let START_MESSAGE;
 let orderData = {};
+var invalideInputCount = 0;
+var savedPhoneNumber = "";
 // Function mapping
 const conditionFunctions = {
     validateOrderNumber: validateOrderNumber,
@@ -31,6 +34,9 @@ const conditionFunctions = {
     validateTrackingInput: validateTrackingInput,
     checkOrderStatus: checkOrderStatus,
     selectResolution: selectResolution,
+    findOrderWithPhoneAndEmail: (input) => findOrderWithPhoneAndEmail(savedPhoneNumber, input),
+    savePhoneNumber: savePhoneNumber,
+    resetAndValidateTracking: resetAndValidateTracking,
     alwaysTrue: () => 0
 };
 // Dynamic node creation
@@ -39,7 +45,7 @@ function createNodesFromConfig(config) {
     // First pass: create all nodes
     Object.keys(config).forEach(id => {
         const nodeConfig = config[id];
-        nodes[id] = new ChatNode(nodeConfig.message, conditionFunctions[nodeConfig.condition], [], nodeConfig.quickActions);
+        nodes[id] = new ChatNode(id, nodeConfig.message, conditionFunctions[nodeConfig.condition], [], nodeConfig.quickActions);
     });
     // Second pass: link options
     Object.keys(config).forEach(id => {
@@ -50,13 +56,13 @@ function createNodesFromConfig(config) {
 }
 var currentNode;
 function startingChat() {
+    console.log('Starting chat - Current node:', currentNode.id);
     addMessage(currentNode.message);
 }
 function runNode(message) {
     currentNode = currentNode.options[currentNode.condition(message)];
+    console.log('Current node:', currentNode.id);
 }
-// Initialize when page loads
-loadConversationFlow();
 function sendMessage() {
     const message = messageInput.value.trim();
     if (message === '')
@@ -104,6 +110,7 @@ function addMessage(content, isUser = false) {
                 // Remove the quick action buttons
                 buttonsContainer.remove();
                 // Simulate user clicking the quick action
+                console.log('Quick action clicked:', action);
                 addMessage(action, true);
                 runNode(action);
                 setTimeout(() => {
@@ -146,14 +153,41 @@ function validateInput(input) {
 }
 function validateTrackingInput(input) {
     const trimmed = input.trim();
-    if (trimmed === "I don't have my order number" || trimmed === "I tried for 3+ times") {
-        return 2; // no tracking number
+    // Check for quick actions or special cases
+    if (trimmed === "I don't have my order number") {
+        return 4; // no tracking number
     }
-    else if (trimmed.length === 10) {
-        return 0; // valid tracking number
+    if (trimmed.length != 10) {
+        invalideInputCount++;
+        if (invalideInputCount == 3) {
+            invalideInputCount = 0;
+            return 4;
+        }
+        return 3; // invalid if no data loaded
     }
-    else {
-        return 1; // invalid tracking number
+    if (!orderData.orders) {
+        invalideInputCount++;
+        if (invalideInputCount == 3) {
+            invalideInputCount = 0;
+            return 4;
+        }
+        return 3; // invalid if no data loaded
+    }
+    const order = orderData.orders.find((order) => order.orderNumber === trimmed);
+    switch (order.status) {
+        case "not shipped":
+            return 0; // orderNotShipped
+        case "shipped":
+            return 1; // orderShipped
+        case "delivered":
+            return 2; // orderDelivered
+        default:
+            invalideInputCount++;
+            if (invalideInputCount == 3) {
+                invalideInputCount = 0;
+                return 4;
+            }
+            return 3; // invalidTracking
     }
 }
 function checkOrderStatus(input) {
@@ -198,23 +232,47 @@ function selectResolution(input) {
         return 0; // default to refund
     }
 }
+function savePhoneNumber(input) {
+    savedPhoneNumber = input.trim();
+    console.log('Phone number saved:', savedPhoneNumber);
+    return 0; // always proceed to next step
+}
+function resetAndValidateTracking(input) {
+    // Reset all saved variables
+    savedPhoneNumber = "";
+    invalideInputCount = 0;
+    console.log('Variables reset - Starting new session');
+    // Then run the normal tracking validation
+    return validateTrackingInput(input);
+}
 function findOrderWithPhoneAndEmail(phone, email) {
     if (!orderData.orders) {
-        return null;
+        return 0; // order not found
     }
-    const order = orderData.orders.find((order) => order.customerPhone === phone && order.customerEmail === email);
-    if (order) {
-        return {
-            found: true,
-            orderNumber: order.orderNumber,
-            status: order.status,
-            items: order.items,
-            deliveryAddress: order.deliveryAddress,
-            deliveryDate: order.deliveryDate,
-            estimatedDelivery: order.estimatedDelivery
-        };
+    // First find order by email
+    const order = orderData.orders.find((order) => order.customerEmail === email);
+    if (!order) {
+        console.log('Email not found:', email);
+        return 0; // email not found
     }
-    return { found: false };
+    console.log('Email found:', email, 'Order:', order.orderNumber);
+    // Then verify phone number matches
+    if (order.customerPhone !== phone) {
+        console.log('Phone number mismatch. Expected:', order.customerPhone, 'Got:', phone);
+        return 0; // phone number doesn't match
+    }
+    console.log('Phone number verified:', phone);
+    // Both email and phone are correct, return status
+    switch (order.status) {
+        case "not shipped":
+            return 1; // not shipped
+        case "shipped":
+            return 2; // shipped
+        case "delivered":
+            return 3; // delivered
+        default:
+            return 0; // order not found (unknown status)
+    }
 }
 // Data loading functions
 function loadOrderData() {

@@ -2,8 +2,8 @@
     "orders": [
         {
             "orderNumber": "1Z12345E01",
-            "customerEmail": "john.smith@email.com",
-            "customerPhone": "555-0123",
+            "customerEmail": "a@a.com",
+            "customerPhone": "6462209597",
             "status": "delivered",
             "deliveryDate": "2025-01-15",
             "trackingNumber": "1Z12345E01",
@@ -13,7 +13,7 @@
         {
             "orderNumber": "1Z12345E02",
             "customerEmail": "sarah.jones@email.com",
-            "customerPhone": "555-0124",
+            "customerPhone": "5550124",
             "status": "shipped",
             "estimatedDelivery": "2025-01-25",
             "trackingNumber": "1Z12345E02",
@@ -23,7 +23,7 @@
         {
             "orderNumber": "1Z12345E03",
             "customerEmail": "mike.wilson@email.com",
-            "customerPhone": "555-0125",
+            "customerPhone": "5550125",
             "status": "not shipped",
             "estimatedDelivery": "2025-01-24",
             "trackingNumber": "1Z12345E03",
@@ -33,7 +33,7 @@
         {
             "orderNumber": "1Z12345E04",
             "customerEmail": "lisa.brown@email.com",
-            "customerPhone": "555-0126",
+            "customerPhone": "5550126",
             "status": "delivered",
             "deliveryDate": "2025-01-16",
             "trackingNumber": "1Z12345E04",
@@ -43,7 +43,7 @@
         {
             "orderNumber": "1Z12345E05",
             "customerEmail": "david.garcia@email.com",
-            "customerPhone": "555-0127",
+            "customerPhone": "5550127",
             "status": "shipped",
             "estimatedDelivery": "2025-01-26",
             "trackingNumber": "1Z12345E05",
@@ -53,7 +53,7 @@
         {
             "orderNumber": "1Z12345E06",
             "customerEmail": "emma.davis@email.com",
-            "customerPhone": "555-0128",
+            "customerPhone": "5550128",
             "status": "delivered",
             "deliveryDate": "2025-01-17",
             "trackingNumber": "1Z12345E06",
@@ -63,7 +63,7 @@
         {
             "orderNumber": "1Z12345E07",
             "customerEmail": "alex.miller@email.com",
-            "customerPhone": "555-0129",
+            "customerPhone": "5550129",
             "status": "not shipped",
             "estimatedDelivery": "2025-01-23",
             "trackingNumber": "1Z12345E07",
@@ -73,7 +73,7 @@
         {
             "orderNumber": "1Z12345E08",
             "customerEmail": "sophia.taylor@email.com",
-            "customerPhone": "555-0130",
+            "customerPhone": "5550130",
             "status": "shipped",
             "estimatedDelivery": "2025-01-27",
             "trackingNumber": "1Z12345E08",
@@ -83,7 +83,7 @@
         {
             "orderNumber": "1Z12345E09",
             "customerEmail": "ryan.anderson@email.com",
-            "customerPhone": "555-0131",
+            "customerPhone": "5550131",
             "status": "delivered",
             "deliveryDate": "2025-01-18",
             "trackingNumber": "1Z12345E09",
@@ -93,7 +93,7 @@
         {
             "orderNumber": "1Z12345E10",
             "customerEmail": "olivia.thomas@email.com",
-            "customerPhone": "555-0132",
+            "customerPhone": "5550132",
             "status": "not shipped",
             "estimatedDelivery": "2025-01-25",
             "trackingNumber": "1Z12345E10",
@@ -103,7 +103,7 @@
         {
             "orderNumber": "1Z12345E11",
             "customerEmail": "james.jackson@email.com",
-            "customerPhone": "555-0133",
+            "customerPhone": "5550133",
             "status": "delivered",
             "deliveryDate": "2025-01-19",
             "trackingNumber": "1Z12345E11",
@@ -113,7 +113,7 @@
         {
             "orderNumber": "1Z12345E12",
             "customerEmail": "ava.white@email.com",
-            "customerPhone": "555-0134",
+            "customerPhone": "5550134",
             "status": "shipped",
             "estimatedDelivery": "2025-01-28",
             "trackingNumber": "1Z12345E12",
@@ -123,7 +123,7 @@
         {
             "orderNumber": "1Z12345E13",
             "customerEmail": "noah.harris@email.com",
-            "customerPhone": "555-0135",
+            "customerPhone": "5550135",
             "status": "delivered",
             "deliveryDate": "2025-01-20",
             "trackingNumber": "1Z12345E13",
@@ -133,7 +133,7 @@
         {
             "orderNumber": "1Z12345E14",
             "customerEmail": "mia.martin@email.com",
-            "customerPhone": "555-0136",
+            "customerPhone": "5550136",
             "status": "not shipped",
             "estimatedDelivery": "2025-01-26",
             "trackingNumber": "1Z12345E14",
@@ -143,7 +143,7 @@
         {
             "orderNumber": "1Z12345E15",
             "customerEmail": "william.lee@email.com",
-            "customerPhone": "555-0137",
+            "customerPhone": "5550137",
             "status": "shipped",
             "estimatedDelivery": "2025-01-29",
             "trackingNumber": "1Z12345E15",
@@ -153,7 +153,7 @@
         {
             "orderNumber": "1Z12345E16",
             "customerEmail": "charlotte.clark@email.com",
-            "customerPhone": "555-0138",
+            "customerPhone": "5550138",
             "status": "delivered",
             "deliveryDate": "2025-01-21",
             "trackingNumber": "1Z12345E16",
@@ -163,7 +163,7 @@
         {
             "orderNumber": "1Z12345E17",
             "customerEmail": "benjamin.lewis@email.com",
-            "customerPhone": "555-0139",
+            "customerPhone": "5550139",
             "status": "delivered",
             "deliveryDate": "2025-01-14",
             "trackingNumber": "1Z12345E17",
@@ -173,7 +173,7 @@
         {
             "orderNumber": "1Z12345E18",
             "customerEmail": "amelia.walker@email.com",
-            "customerPhone": "555-0140",
+            "customerPhone": "5550140",
             "status": "not shipped",
             "estimatedDelivery": "2025-01-27",
             "trackingNumber": "1Z12345E18",
@@ -183,7 +183,7 @@
         {
             "orderNumber": "1Z12345E19",
             "customerEmail": "lucas.hall@email.com",
-            "customerPhone": "555-0141",
+            "customerPhone": "5550141",
             "status": "shipped",
             "estimatedDelivery": "2025-01-30",
             "trackingNumber": "1Z12345E19",
@@ -193,7 +193,7 @@
         {
             "orderNumber": "1Z12345E20",
             "customerEmail": "harper.young@email.com",
-            "customerPhone": "555-0142",
+            "customerPhone": "5550142",
             "status": "delivered",
             "deliveryDate": "2025-01-22",
             "trackingNumber": "1Z12345E20",

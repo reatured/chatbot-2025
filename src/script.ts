@@ -1,15 +1,18 @@
 class ChatNode {
+    public id: string;
     public message: string;
     public options: ChatNode[];
     public quickActions: string[];
     public condition: (input: string) => number;
 
     constructor(
+        id: string,
         message: string,
         condition: (input: string) => number,
         options: ChatNode[] = [],
         quickActions: string[] = []
     ) {
+        this.id = id;
         this.message = message;
         this.options = options;
         this.quickActions = quickActions;
@@ -32,6 +35,9 @@ let nodes: { [key: string]: ChatNode } = {};
 let START_MESSAGE: ChatNode;
 let orderData: any = {};
 
+var invalideInputCount = 0;
+var savedPhoneNumber = ""; 
+
 // Function mapping
 const conditionFunctions: { [key: string]: (input: string) => number } = {
     validateOrderNumber: validateOrderNumber,
@@ -39,6 +45,9 @@ const conditionFunctions: { [key: string]: (input: string) => number } = {
     validateTrackingInput: validateTrackingInput,
     checkOrderStatus: checkOrderStatus,
     selectResolution: selectResolution,
+    findOrderWithPhoneAndEmail: (input: string) => findOrderWithPhoneAndEmail(savedPhoneNumber, input),
+    savePhoneNumber: savePhoneNumber,
+    resetAndValidateTracking: resetAndValidateTracking,
     alwaysTrue: () => 0
 };
 
@@ -50,6 +59,7 @@ function createNodesFromConfig(config: any): { [key: string]: ChatNode } {
     Object.keys(config).forEach(id => {
         const nodeConfig = config[id];
         nodes[id] = new ChatNode(
+            id,
             nodeConfig.message,
             conditionFunctions[nodeConfig.condition],
             [],
@@ -71,15 +81,14 @@ function createNodesFromConfig(config: any): { [key: string]: ChatNode } {
 var currentNode: ChatNode;
 
 function startingChat(){
+    console.log('Starting chat - Current node:', currentNode.id);
     addMessage(currentNode.message);
 }
 
 function runNode(message: string){
-    currentNode = currentNode.options[currentNode.condition(message)]
+    currentNode = currentNode.options[currentNode.condition(message)];
+    console.log('Current node:', currentNode.id);
 }
-
-// Initialize when page loads
-loadConversationFlow();
 
 function sendMessage(): void {
     const message = messageInput.value.trim();
@@ -140,6 +149,7 @@ function addMessage(content: string, isUser: boolean = false): void {
                 buttonsContainer.remove();
 
                 // Simulate user clicking the quick action
+                console.log('Quick action clicked:', action);
                 addMessage(action, true);
                 runNode(action);
                 setTimeout(() => {
@@ -188,13 +198,52 @@ function validateInput(input: string): number{
 
 function validateTrackingInput(input: string): number{
     const trimmed = input.trim();
-    if (trimmed === "I don't have my order number" || trimmed === "I tried for 3+ times") {
-        return 2; // no tracking number
-    } else if (trimmed.length === 10) {
-        return 0; // valid tracking number
-    } else {
-        return 1; // invalid tracking number
+
+    // Check for quick actions or special cases
+    if (trimmed === "I don't have my order number") {
+        return 4; // no tracking number
     }
+
+    if (trimmed.length != 10){
+        invalideInputCount ++;
+            if(invalideInputCount == 3){
+                invalideInputCount = 0; 
+                return 4;
+            }
+            return 3; // invalid if no data loaded
+    }
+
+    if (!orderData.orders) {
+        invalideInputCount ++;
+        if(invalideInputCount == 3){
+            invalideInputCount = 0; 
+            return 4;
+        }
+        return 3; // invalid if no data loaded
+    }
+
+    const order = orderData.orders.find((order: any) =>
+        order.orderNumber === trimmed
+    );
+
+    
+    switch (order.status) {
+        case "not shipped":
+            return 0; // orderNotShipped
+        case "shipped":
+            return 1; // orderShipped
+        case "delivered":
+            return 2; // orderDelivered
+        default:
+            invalideInputCount ++;
+            if(invalideInputCount == 3){
+                invalideInputCount = 0; 
+                return 4;
+            }
+            return 3; // invalidTracking
+    }
+    
+    
 }
 
 function checkOrderStatus(input: string): number{
@@ -242,28 +291,58 @@ function selectResolution(input: string): number{
     }
 }
 
-function findOrderWithPhoneAndEmail(phone: string, email: string): any {
+function savePhoneNumber(input: string): number {
+    savedPhoneNumber = input.trim();
+    console.log('Phone number saved:', savedPhoneNumber);
+    return 0; // always proceed to next step
+}
+
+function resetAndValidateTracking(input: string): number {
+    // Reset all saved variables
+    savedPhoneNumber = "";
+    invalideInputCount = 0;
+    console.log('Variables reset - Starting new session');
+
+    // Then run the normal tracking validation
+    return validateTrackingInput(input);
+}
+
+function findOrderWithPhoneAndEmail(phone: string, email: string): number {
     if (!orderData.orders) {
-        return null;
+        return 0; // order not found
     }
 
+    // First find order by email
     const order = orderData.orders.find((order: any) =>
-        order.customerPhone === phone && order.customerEmail === email
+        order.customerEmail === email
     );
 
-    if (order) {
-        return {
-            found: true,
-            orderNumber: order.orderNumber,
-            status: order.status,
-            items: order.items,
-            deliveryAddress: order.deliveryAddress,
-            deliveryDate: order.deliveryDate,
-            estimatedDelivery: order.estimatedDelivery
-        };
+    if (!order) {
+        console.log('Email not found:', email);
+        return 0; // email not found
     }
 
-    return { found: false };
+    console.log('Email found:', email, 'Order:', order.orderNumber);
+
+    // Then verify phone number matches
+    if (order.customerPhone !== phone) {
+        console.log('Phone number mismatch. Expected:', order.customerPhone, 'Got:', phone);
+        return 0; // phone number doesn't match
+    }
+
+    console.log('Phone number verified:', phone);
+
+    // Both email and phone are correct, return status
+    switch (order.status) {
+        case "not shipped":
+            return 1; // not shipped
+        case "shipped":
+            return 2; // shipped
+        case "delivered":
+            return 3; // delivered
+        default:
+            return 0; // order not found (unknown status)
+    }
 }
 
 // Data loading functions
