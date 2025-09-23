@@ -30,14 +30,16 @@ Chatbot for customers to track a lost package.
 5. **Comprehensive Test Cases** - Visual test case list showing all available order data
    ![Test Cases](./images/test-cases.png)
 
-6. **Smart Error Handling** - Progressive fallback from order number to phone/email lookup
+6. **Smart Error Handling** - Handling edge cases
+Message that handle wrong number format or no record order numbers, and after 3 wrong inputs, trigger the finding order by email and phone number message
    ![Error Handling](./images/error-handling.png)
 
 7. **State Management** - Proper variable reset between conversations for clean sessions
    ![State Management](./images/state-management.png)
 
 8. **Status-based Routing** - Different conversation paths based on package delivery status
-   ![Status Routing](./images/status-routing.png)
+   **Flow Diagram:**
+   <iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" width="800" height="450" src="https://embed.figma.com/board/VSq4BTC3rPDc4e0ERmaj2g/Untitled?node-id=0-1&embed-host=share" allowfullscreen></iframe>
 
 ### Core Functionality
 
